@@ -1,0 +1,32 @@
+PartyGames · Contexto para Gemini
+17 de diciembre de 2026
+
+Objetivo del usuario
+
+Mantener en el menú original de PartyGames las casillas «Fiesta de Bloques ESP» y «Suelo Colorido», seguidas de los diez visuales, justo antes de «ColorWall». El usuario espera un único ejecutable con la misma interfaz. No se confirmó la entrega de ese ejecutable. No se solicitó una aplicación adicional.
+
+Qué se puede revisar aquí
+
+• AUDITORIA-PARTYGAMES-JAVA.md contiene las 51 claves, el registro de la tarjeta y las comprobaciones de los diez controles.
+• java/com/destroy/module/impl/partygames/RoundVisuals.java identifica los diez modos principales. ExtraVisuals.java añade los 18 restantes.
+• tests/PartyMenuCheck.java comprueba los nombres, la posición y la independencia de las diez casillas en memoria. Las pruebas que dependen del cliente completo requieren clases ausentes de esta selección.
+• tests/PartyDetectionTest.java y tests/VisualCheck.java recogen casos de marcador, rondas y terreno.
+• dist/exe-verification.txt recoge una comparación estática anterior. No certifica el funcionamiento del juego.
+
+Resultados y fechas
+
+El informe local del 17 de diciembre identifica 23 ajustes anteriores y 28 ajustes HUD. Las diez filas principales ocupan las posiciones 3 a 12 del registro. Las otras 18 siguen a «Logs». El contador de tarjetas de la categoría es independiente de estas cantidades. El informe describe que el archivo Java de esa fecha incluye los cambios y que el ejecutable del 14 de diciembre pertenece a una versión anterior.
+
+Se distinguieron tres resultados de compilación en las notas locales.
+
+1. La copia de build.bat recuperada del 16 de diciembre, de 206 bytes, corresponde a una salida Java.
+2. En la revisión del 17 de diciembre, Build.bat terminó con código 2 porque faltaba build-exe.ps1. Un JAR reciente no acredita la actualización del EXE.
+3. En una prueba histórica separada se informaron 18 errores de resolución del símbolo RoundVisuals. No son 18 minijuegos faltantes. El intento de compilar todas las fuentes recuperadas produjo otros 22 diagnósticos iniciales en cinco archivos.
+
+Pendientes
+
+Revisar si el orden de las filas, la visibilidad, las preferencias y el cambio de ronda coinciden con las expectativas. Separar los controles comprobados en memoria del comportamiento que requeriría una prueba de pantalla o de partida. No presentar como verificadas la ejecución en el juego, la interacción del ratón, la lectura del servidor ni la actualización del EXE.
+
+Alcance de la copia
+
+Se han resumido las notas locales para revisión. Se omiten datos personales, registros de ejecución, binarios y componentes de inyección o empaquetado. Este repositorio no es una distribución del cliente.

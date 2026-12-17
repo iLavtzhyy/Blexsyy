@@ -7,7 +7,21 @@ import java.util.Locale;
 
 /** Read-only round information. No keyboard, movement or interaction calls. */
 public final class RoundVisuals {
-    private static final String[] BASE={"Paintball","Spleef","PizzaSpleef","Parkour","Semáforo","Zona Rápida","Zeus Dice","Pozo de Agua","Cortacésped","Cazador de Granja"};
+    // Stable catalog positions shared by the PartyGames settings and the visual labels.
+    public static final int PAINTBALL = 0;
+    public static final int SPLEEF = 1;
+    public static final int PIZZA_SPLEEF = 2;
+    public static final int PARKOUR = 3;
+    public static final int SEMAFORO = 4;
+    public static final int ZONA_RAPIDA = 5;
+    public static final int ZEUS_DICE = 6;
+    public static final int POZO_DE_AGUA = 7;
+    public static final int CORTACESPED = 8;
+    public static final int CAZADOR_DE_GRANJA = 9;
+    private static final String[] BASE = {
+        "Paintball", "Spleef", "PizzaSpleef", "Parkour", "Semáforo",
+        "Zona Rápida", "Zeus Dice", "Pozo de Agua", "Cortacésped", "Cazador de Granja"
+    };
     public static final String[] NAMES;
     public static int primaryCount(){return BASE.length;}
     private final ExtraVisuals extra=new ExtraVisuals();

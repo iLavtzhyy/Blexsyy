@@ -4,6 +4,10 @@
 
 Este repositorio contiene una **copia parcial para revisar la interfaz**. El requisito de obtener un único EXE con `build.bat` sigue pendiente. La copia publicada carece de los componentes de inyección, del cliente completo, de los binarios y de los scripts que los empaquetan. El informe de `dist` corresponde a una versión anterior.
 
+## Revisión del 17 de diciembre
+
+Para compartir esta revisión, empieza por el [contexto para Gemini](CONTEXTO-GEMINI-PARTYGAMES.txt) y la [auditoría del menú con las 51 claves](AUDITORIA-PARTYGAMES-JAVA.md). El informe distingue las diez filas principales de los otros dieciocho ajustes visuales e incluye el fragmento del constructor que define su orden. La prueba de los interruptores se hizo en memoria. La comprobación en pantalla sigue pendiente.
+
 ## Archivos publicados
 
 - [RoundVisuals.java](java/com/destroy/module/impl/partygames/RoundVisuals.java) y [ExtraVisuals.java](java/com/destroy/module/impl/partygames/ExtraVisuals.java) contienen el catálogo visual de 10 y 18 rondas, respectivamente.
