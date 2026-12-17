@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Party Games · Guía de rondas</title>
+<style>body{background:#100e19;color:#f4f0ff;font:16px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:1000px}h1{font-size:34px;margin:8px 0}small{letter-spacing:2px;color:#c6a5ff}p{color:#bcb5d1}textarea,button,article{font:inherit;background:#1d192c;color:inherit;border:1px solid #3c3453;border-radius:12px;padding:14px}textarea{box-sizing:border-box;width:100%;resize:vertical}button{cursor:pointer;padding:7px 14px;margin:6px 4px 6px 0}button:hover,button.active{background:#6742ba}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px;margin-top:15px}article p{margin:6px 0}span{font-size:13px;color:#caa9ff}#result{color:#71e6b3;white-space:pre-line}</style>
+<small>PARTY GAMES / 28 MODOS</small><h1>Guía de rondas</h1><p>Pega el marcador o escribe el nombre del juego. La guía funciona sin conexión y no controla Minecraft. Las etiquetas indican qué había en el proyecto recuperado.</p>
+<textarea id="input" rows="3" placeholder="Juego:&#10;Fiesta de Bloques"></textarea><p id="result" role="status"></p><nav></nav><main></main>
+<script>
+const data=`Todos contra Todos|1|Sobrevive en la arena. Aprovecha la regeneración tras cada eliminación.
+OITC|1|Tienes dos vidas. Reserva la flecha para un tiro claro.|One in the Chamber
+Paintball|2|Usa la azada para lanzar bolas de nieve y romper armaduras.
+QuakeCraft|0|La azada dispara al instante. Apunta donde está el rival.|Quake
+Guerra de Nieve|0|Empuja a los rivales fuera de la plataforma con bolas de nieve.
+TNT Tag|1|Si llevas la bomba, pásala antes de que termine el tiempo.|TNTTag
+Spleef|2|Usa la pala sobre la nieve y mantén una ruta de salida.
+PizzaSpleef|2|Usa el pico. Vigila los efectos de los ingredientes y los huecos.|Pizza Spleef
+Parkour|2|Confirma cada punto de control antes del siguiente tramo.
+Caída Libre|0|Localiza el portal inferior y corrige tu trayectoria entre obstáculos.
+Escapa del Laboratorio|1|Cambia entre pico, hacha y pala según el material.
+Semáforo|2|Avanza en verde y quédate completamente quieto en rojo.
+Zona Rápida|2|Alinea el paso por el centro de cada puerta de hielo.
+Zona de Minas|0|Evita las trampas y recuerda las casillas seguras.
+Cristales Falsos|0|Observa qué plataformas soportan a otros jugadores.
+Sillas|0|Busca una vagoneta libre al detenerse la música.|Juego de Sillas
+Fiesta de Bloques|0|Compara el color del inventario con el suelo y sitúate sobre el bloque correcto.|Block Party
+Zeus Dice|2|Lee la orden actual completa. La cuenta atrás no es una orden.|Zeus Relámpago
+Juego de la Galleta|0|Recorta el contorno indicado con clic derecho.|La Galleta
+Fiebre por Rompecabezas|0|Copia las nueve posiciones de la pared, fila por fila.|Puzzle|Rompecabezas
+Pozo de Agua|2|Elige agua libre y revisa si otro salto dejó un bloque sólido.
+Minero|1|Busca minerales con mayor puntuación y compara el tiempo de extracción.
+Cortacésped|2|Recorre franjas de hierba sin repetir zonas ya cortadas.|Corta Césped
+Suelo Colorido|0|Con la azada de oro, usa clic derecho en el suelo que quieras pintar.
+Muro de Colores|0|Golpea la lana del muro que coincida con el color de la mano.
+Cazador de Granja|2|Comprueba el indicador de puntos de cada animal antes de elegirlo.
+Cazador de Pollos|0|Sigue la caída de los pollos y anticipa el recorrido de la flecha.
+Pastor de Ovejas|0|Usa las tijeras y evita las ovejas que reducen tu puntuación.`.split('\n').map(x=>x.split('|'));
+const norm=s=>s.replace(/§./g,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+function detect(raw){const lines=raw.split(/\r?\n/).map(norm).filter(Boolean);let names=lines.flatMap((s,i)=>/^juego\s*:/.test(s)?[s.split(':').slice(1).join(':').trim()||lines[i+1]]:[]);if(!names.length&&lines.length===1)names=lines;return names.length===1?data.find(([name,,, ...aliases])=>[name,...aliases].some(a=>norm(a)===names[0])):undefined}
+const labels=['En Party Games','Módulo general','Pendiente'];const input=document.querySelector('textarea'),result=document.querySelector('#result'),main=document.querySelector('main');let filter=-1;
+function draw(){const raw=input.value.trim(),hit=detect(raw);result.textContent=hit?hit[0]+' · '+hit[2]:raw?'Sin coincidencia única. Revisa el campo Juego.':'';main.replaceChildren();for(const row of data){if(hit?row!==hit:filter>=0&&+row[1]!==filter)continue;let card=document.createElement('article');for(const [tag,value] of [['strong',row[0]],['p',row[2]],['span',labels[row[1]]]]){const el=document.createElement(tag);el.textContent=value;card.append(el)}main.append(card)}document.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',!hit&&filter===i-1))}
+['Todos',...labels].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label+' · '+data.filter(r=>!i||+r[1]===i-1).length;b.onclick=()=>{input.value='';filter=i-1;draw()};document.querySelector('nav').append(b)});input.oninput=draw;draw();
+</script></html>

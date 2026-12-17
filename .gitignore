@@ -1,0 +1,24 @@
+# Productos de compilación y cachés
+build/
+target/
+dist/*
+!dist/exe-verification.txt
+*.class
+*.jar
+*.dll
+*.exe
+*.zip
+*.pdb
+*.obj
+
+# Registros y configuración local
+logs/
+*.log
+.env
+.env.*
+*.key
+*.pfx
+*.pem
+*.keystore
+.idea/
+.vscode/
